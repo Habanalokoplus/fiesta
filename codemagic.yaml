@@ -16,7 +16,7 @@ workflows:
           include: true
     environment:
       android_signing:
-        - fiesta-pro
+        - gymtracker-pro
       node: latest
       java: 21
     cache:
