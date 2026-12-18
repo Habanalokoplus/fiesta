@@ -1,0 +1,152 @@
+workflows:
+  # ──────────────────────────────────────────────────────────
+  # ANDROID — Genera un APK instalable para la tablet (release)
+  # Se dispara con cada push a main, salvo que el commit
+  # contenga [skip ci].
+  # ──────────────────────────────────────────────────────────
+  android-build:
+    name: Android Build (APK)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+    environment:
+      android_signing:
+        - gymtracker-pro
+      node: latest
+      java: 21
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/node_modules
+        - $HOME/.gradle/caches
+    scripts:
+      - name: Verificar si se debe saltar el build
+        script: |
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          echo "Mensaje del commit: $COMMIT_MSG"
+          if echo "$COMMIT_MSG" | grep -qi "\[skip ci\]"; then
+            echo "🚫 Commit marcado con [skip ci]. Se omite el build."
+            echo "SKIP_BUILD=true" >> $CM_ENV
+          else
+            echo "SKIP_BUILD=false" >> $CM_ENV
+          fi
+
+      - name: Install Node dependencies
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            echo "⏭️  Saltando instalacion de dependencias."
+            exit 0
+          fi
+          npm install
+
+      - name: Crear plataforma Android si no existe
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+
+      - name: Generar íconos para Android (opcional)
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          mkdir -p assets
+          ICON_SOURCE=$(ls -1 icons/*.png icons/*.jpg icons/*.jpeg 2>/dev/null | head -n 1)
+          if [ -n "$ICON_SOURCE" ]; then
+            cp "$ICON_SOURCE" assets/icon.png
+            npx @capacitor/assets generate \
+              --iconBackgroundColor '#0f172a' \
+              --iconBackgroundColorDark '#0f172a' \
+              --android
+            echo "✅ Íconos generados desde $ICON_SOURCE"
+          else
+            echo "⚠️ No se encontró ícono en icons/, se usa el ícono por defecto."
+          fi
+
+      - name: Capacitor sync (Android)
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          npx cap sync android
+
+      - name: Set Android SDK location
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+
+      - name: Actualizar versionCode / versionName en gradle
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          VERSION=$(cat "$CM_BUILD_DIR/version.txt" | tr -d '[:space:]')
+
+          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "❌ version.txt tiene un formato inválido: '$VERSION' (se esperaba X.Y.Z)"
+            exit 1
+          fi
+
+          VER_MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          VER_MINOR=$(echo "$VERSION" | cut -d. -f2)
+          VER_PATCH=$(echo "$VERSION" | cut -d. -f3 | sed 's/^0*//')
+          VER_PATCH=${VER_PATCH:-0}
+          VERSION_CODE=$(( VER_MAJOR * 10000 + VER_MINOR * 100 + VER_PATCH ))
+
+          GRADLE_FILE="$CM_BUILD_DIR/android/app/build.gradle"
+          sed -i '' "s/versionCode [0-9]*/versionCode $VERSION_CODE/" "$GRADLE_FILE"
+          sed -i '' "s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" "$GRADLE_FILE"
+
+          echo "📝 build.gradle actualizado: versionCode=$VERSION_CODE, versionName=$VERSION"
+
+      - name: Build Android APK (release firmado)
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          cd android
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=$CM_KEYSTORE_PATH \
+            -Pandroid.injected.signing.store.password=$CM_KEYSTORE_PASSWORD \
+            -Pandroid.injected.signing.key.alias=$CM_KEY_ALIAS \
+            -Pandroid.injected.signing.key.password=$CM_KEY_PASSWORD
+
+      - name: Renombrar y organizar APK
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          VERSION=$(cat "$CM_BUILD_DIR/version.txt" | tr -d '[:space:]')
+          mkdir -p "$CM_BUILD_DIR/releases"
+          cp android/app/build/outputs/apk/release/app-release.apk \
+             "$CM_BUILD_DIR/releases/recepcion-fin-de-ano-v${VERSION}.apk"
+          echo "✅ APK guardado como: recepcion-fin-de-ano-v${VERSION}.apk"
+
+      - name: Generar notas para el correo
+        script: |
+          if [ "$SKIP_BUILD" = "true" ]; then
+            exit 0
+          fi
+          VERSION=$(cat "$CM_BUILD_DIR/version.txt" | tr -d '[:space:]')
+          echo "🎉 Recepción Fin de Año - Nueva versión generada: v${VERSION}" > "$CM_BUILD_DIR/release_notes.txt"
+          echo "📲 Ya puedes descargar e instalar el APK en la tablet." >> "$CM_BUILD_DIR/release_notes.txt"
+
+    artifacts:
+      - releases/recepcion-fin-de-ano-v*.apk
+
+    publishing:
+      email:
+        recipients:
+          - habanaloko.if.86@gmail.com
+        notify:
+          success: true
+          failure: true

@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Recepción — Fiesta de Fin de Año</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --gold-bg: #fffbeb;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-bg: #ecfdf5;
+      --violet: #8b5cf6;
+      --violet-dark: #7c3aed;
+      --violet-bg: #f5f3ff;
+      --blue: #3b82f6;
+      --blue-bg: #eff6ff;
+      --rose: #ef4444;
+      --rose-bg: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 16px 20px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    .btn-header.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f172a;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-value span.sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Toolbar */
+    .toolbar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .toolbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 46px 0 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 1.05rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .companion-select {
+      height: 50px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filters-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .filter-count {
+      background: rgba(100, 116, 139, 0.14);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+    }
+
+    .filter-pill.active .filter-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Main List */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px 80px;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .guest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guest-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .guest-card.all-done {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+
+    .guest-row {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .guest-info.has-companion {
+      cursor: pointer;
+    }
+
+    .companion-row {
+      border-top: 1.5px dashed #cbd5e1;
+      border-left: 5px solid var(--blue);
+      background: #f8fafc;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .companion-row.comp-done {
+      background: #eff6ff;
+    }
+
+    .companion-row .avatar {
+      background: #dbeafe;
+      color: #1d4ed8;
+      width: 42px;
+      height: 42px;
+      font-size: 0.9rem;
+    }
+
+    .badge-si.clickable {
+      cursor: pointer;
+      border: 1px solid #93c5fd;
+    }
+
+    .badge-saved {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .guest-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guest-card.all-done .avatar {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .guest-details {
+      min-width: 0;
+    }
+
+    .guest-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .guest-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .badge-si {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-hl {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-no {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .badge-invited {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .badge-time {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .badge-note {
+      background: #f3e8ff;
+      color: #6d28d9;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Action Toggles */
+    .guest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      height: 50px;
+      min-width: 118px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .toggle-btn.arrived.checked {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
+    }
+
+    .toggle-btn.ticket.checked {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.28);
+    }
+
+    .toggle-btn.gift.checked {
+      background: var(--violet);
+      border-color: var(--violet-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.28);
+    }
+
+    .icon-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.all-check-btn {
+      color: var(--emerald-dark);
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      font-weight: 800;
+      width: auto;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      gap: 4px;
+    }
+
+    .icon-btn.delete-btn {
+      color: var(--rose);
+      border-color: #fecaca;
+      background: var(--rose-bg);
+    }
+
+    .save-btn {
+      height: 50px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .save-btn:active {
+      transform: scale(0.96);
+    }
+
+    .save-btn.saved,
+    .save-btn.edit-mode {
+      background: #fff7ed;
+      border-color: #ea580c;
+      color: #c2410c;
+    }
+
+    .toggle-btn:disabled,
+    .icon-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .modal p.desc {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--navy);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Event Alert (5 min before) */
+    .event-alert {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: min(390px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.42);
+      z-index: 160;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: alertPop 0.25s ease-out;
+    }
+
+    .event-alert.visible {
+      display: flex;
+    }
+
+    @keyframes alertPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .event-alert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .event-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .event-alert-time {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .event-alert-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .event-alert-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .event-alert-btn {
+      align-self: flex-end;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .event-alert-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Schedule Modal */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 60vh;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .schedule-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+    }
+
+    .schedule-item.upcoming {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+    }
+
+    .schedule-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .schedule-item-time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .schedule-item-desc {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .inventory-grid {
+      max-width: 1200px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .inv-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .inv-rem {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    .inv-rem.warn {
+      color: #fde68a;
+    }
+
+    .inv-rem.over {
+      color: #fca5a5;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .inventory-grid {
+        grid-template-columns: 1fr;
+      }
+      .guest-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .guest-actions {
+        justify-content: space-between;
+      }
+      .toggle-btn {
+        flex: 1;
+        min-width: 96px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 12px 14px 14px;
+      }
+      .toolbar-wrap {
+        padding: 10px 14px;
+      }
+      .main {
+        padding: 12px 14px 70px;
+      }
+      .search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toggle-btn {
+        font-size: 0.84rem;
+        padding: 0 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Recepción — Fin de Año</h1>
+          <p>Control de asistencia, tickets de cena y regalos (Modo Offline)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header primary" id="btnAddGuest" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Nuevo Invitado
+        </button>
+        <button class="btn-header" id="btnExportCsv" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar Excel (CSV)
+        </button>
+        <button class="btn-header" id="btnSchedule" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Programa
+        </button>
+        <button class="btn-header" id="btnBackup" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Respaldo
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><span>Total Lista</span></div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="progress-track"><div class="progress-fill" style="width:100%; background:#94a3b8;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>Llegaron</span><span id="pctArrived">0%</span></div>
+        <div class="stat-value"><span id="statArrived">0</span><span class="sub" id="statArrivedOf">/ 0</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barArrived" style="width:0%; background:#10b981;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>Tickets Cena</span><span id="pctTicket">0%</span></div>
+        <div class="stat-value"><span id="statTicket">0</span><span class="sub" id="statTicketOf">/ 0</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barTicket" style="width:0%; background:#f59e0b;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>Regalos</span><span id="pctGift">0%</span></div>
+        <div class="stat-value"><span id="statGift">0</span><span class="sub" id="statGiftOf">/ 0</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barGift" style="width:0%; background:#8b5cf6;"></div></div>
+      </div>
+    </div>
+
+    <div class="inventory-grid">
+      <div class="inv-card">
+        <div class="stat-label"><span>Cenas (1 / ticket)</span><span class="inv-rem" id="remCenas">Restan 300</span></div>
+        <div class="stat-value"><span id="statCenas">0</span><span class="sub">/ 300</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barCenas" style="width:0%; background:#fb923c;"></div></div>
+      </div>
+      <div class="inv-card">
+        <div class="stat-label"><span>Cervezas (2 / ticket)</span><span class="inv-rem" id="remCervezas">Restan 600</span></div>
+        <div class="stat-value"><span id="statCervezas">0</span><span class="sub">/ 600</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barCervezas" style="width:0%; background:#facc15;"></div></div>
+      </div>
+      <div class="inv-card">
+        <div class="stat-label"><span>Refrescos (1 / ticket)</span><span class="inv-rem" id="remRefrescos">Restan 312</span></div>
+        <div class="stat-value"><span id="statRefrescos">0</span><span class="sub">/ 312</span></div>
+        <div class="progress-track"><div class="progress-fill" id="barRefrescos" style="width:0%; background:#38bdf8;"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, apellido, número o nota..." autocomplete="off" />
+          <button type="button" id="clearSearch" class="clear-btn" aria-label="Limpiar búsqueda">&times;</button>
+        </div>
+        <select id="companionFilter" class="companion-select" aria-label="Filtrar por acompañante o Hiperlogística">
+          <option value="all">Todos: Acompañante / HL</option>
+          <option value="Si">Con acompañante (Sí)</option>
+          <option value="HL">Hiperlogística (HL)</option>
+          <option value="No">Sin acompañante (No)</option>
+        </select>
+      </div>
+      <div class="filters-row" id="filterPills">
+        <button type="button" class="filter-pill active" data-filter="all">Todos <span class="filter-count" id="cntAll">0</span></button>
+        <button type="button" class="filter-pill" data-filter="pending">Pendientes de llegar <span class="filter-count" id="cntPending">0</span></button>
+        <button type="button" class="filter-pill" data-filter="arrived">Llegaron <span class="filter-count" id="cntArrived">0</span></button>
+        <button type="button" class="filter-pill" data-filter="no_ticket">Falta Ticket <span class="filter-count" id="cntNoTicket">0</span></button>
+        <button type="button" class="filter-pill" data-filter="no_gift">Falta Regalo <span class="filter-count" id="cntNoGift">0</span></button>
+        <button type="button" class="filter-pill" data-filter="complete">Completos (3/3) <span class="filter-count" id="cntComplete">0</span></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="results-meta">
+      <span id="resultsCount">Mostrando 0 invitados</span>
+      <span id="saveIndicator">Guardado localmente</span>
+    </div>
+    <div class="guest-list" id="guestList"></div>
+  </main>
+
+  <!-- Modal: Nuevo Invitado -->
+  <div class="modal-backdrop" id="modalAdd">
+    <div class="modal">
+      <h2>Agregar Nuevo Invitado</h2>
+      <p class="desc">Para personas que lleguen a recepción y no estén en la lista original.</p>
+      <div class="form-group">
+        <label for="newGuestName">Nombre completo *</label>
+        <input type="text" id="newGuestName" class="form-control" placeholder="Ej. María Pérez López" />
+      </div>
+      <div class="form-group">
+        <label for="newGuestCompanion">Acompañante / Área</label>
+        <select id="newGuestCompanion" class="form-control">
+          <option value="No">Sin acompañante (No)</option>
+          <option value="Si">Con acompañante (Sí)</option>
+          <option value="HL">Hiperlogística (HL)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="newGuestInvitedBy">Nombre del acompañante / Invitado por (opcional)</label>
+        <input type="text" id="newGuestInvitedBy" class="form-control" placeholder="Opcional" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="modalAdd">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="saveNewGuest">Agregar a la lista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nota -->
+  <div class="modal-backdrop" id="modalNote">
+    <div class="modal">
+      <h2>Observación del Invitado</h2>
+      <p class="desc" id="noteGuestName"></p>
+      <div class="form-group">
+        <label for="noteInput">Nota</label>
+        <textarea id="noteInput" class="form-control" rows="3" placeholder="Ej. Vino sin acompañante, recoge regalo luego..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="modalNote">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="saveNote">Guardar Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Respaldo y Reinicio -->
+  <div class="modal-backdrop" id="modalBackup">
+    <div class="modal">
+      <h2>Respaldo y Administración</h2>
+      <p class="desc">Todos los cambios se guardan automáticamente en este dispositivo sin necesidad de internet.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn" id="btnExportJson" style="text-align:left;">Descargar respaldo completo (.json)</button>
+        <label class="btn" style="display:flex; align-items:center; cursor:pointer;">
+          Restaurar desde respaldo (.json)
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+        </label>
+        <hr style="border:none; border-top:1px solid var(--border); width:100%; margin:6px 0;" />
+        <button type="button" class="btn btn-danger" id="btnResetAll">Reiniciar todas las marcas</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="modalBackup">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Programa de Actividades -->
+  <div class="modal-backdrop" id="modalSchedule">
+    <div class="modal" style="max-width:560px;">
+      <h2>Programa de la Actividad</h2>
+      <p class="desc">Viernes 18 de diciembre · 6:00 p. m. – 11:00 p. m. · Salón Paneque</p>
+      <div class="schedule-list" id="scheduleList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close="modalSchedule">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante 5 min antes -->
+  <div class="event-alert" id="eventAlert" role="alert" aria-live="assertive">
+    <div class="event-alert-top">
+      <span class="event-alert-badge" id="alertBadge">En 5 minutos</span>
+      <span class="event-alert-time" id="alertTime"></span>
+    </div>
+    <h3 class="event-alert-title" id="alertTitle"></h3>
+    <p class="event-alert-desc" id="alertDesc"></p>
+    <button type="button" class="event-alert-btn" id="btnDismissAlert">Aceptar</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE_GUESTS = [{"id":1,"name":"Abel Castillo Travieso","companion":"Si","invitedBy":""},{"id":2,"name":"Abel Cuesta Mendes","companion":"Si","invitedBy":""},{"id":3,"name":"Abel González Barrera","companion":"Si","invitedBy":""},{"id":4,"name":"Abel Tamayo León","companion":"HL","invitedBy":""},{"id":5,"name":"Adiane Cueto Portuondo","companion":"No","invitedBy":""},{"id":6,"name":"Adiary Hernández Regueiro","companion":"Si","invitedBy":""},{"id":7,"name":"Aglaya Díaz Vázquez","companion":"Si","invitedBy":""},{"id":8,"name":"Aimé Rodríguez Terrero","companion":"Si","invitedBy":""},{"id":9,"name":"Alain Abel Garófalo Hdez","companion":"No","invitedBy":""},{"id":10,"name":"Alain Fernández Deroncere","companion":"Si","invitedBy":""},{"id":11,"name":"Alejandra González Gelio","companion":"No","invitedBy":""},{"id":12,"name":"Alejandro Ortega Báez","companion":"Si","invitedBy":""},{"id":13,"name":"Alejandro Perdomo Vergara","companion":"Si","invitedBy":""},{"id":14,"name":"Alexandro Alarcón Cruz","companion":"HL","invitedBy":""},{"id":15,"name":"Alibech Juana Reyes García","companion":"Si","invitedBy":""},{"id":16,"name":"Amalia García Cardoso","companion":"Si","invitedBy":""},{"id":17,"name":"Amanda Ravelo Coterón","companion":"HL","invitedBy":""},{"id":18,"name":"Ana Idys Herrera","companion":"Si","invitedBy":""},{"id":19,"name":"Anderson Boligan Batlle","companion":"Si","invitedBy":""},{"id":20,"name":"Andy Carrasco Rodríguez","companion":"HL","invitedBy":""},{"id":21,"name":"Andy Luis Hernández Fernández","companion":"HL","invitedBy":""},{"id":22,"name":"Anet Rodríguez Malpica","companion":"HL","invitedBy":""},{"id":23,"name":"Angel Alvarez García","companion":"HL","invitedBy":""},{"id":24,"name":"Angélica Dayana Concepción Quintero","companion":"HL","invitedBy":""},{"id":25,"name":"Annia Curbelo García","companion":"Si","invitedBy":""},{"id":26,"name":"Annieries Martínez","companion":"Si","invitedBy":""},{"id":27,"name":"Antonio Alarcon Navarro","companion":"HL","invitedBy":""},{"id":28,"name":"Arianna Jorge Solis","companion":"Si","invitedBy":""},{"id":29,"name":"Arturo Nelson Díaz Crespo","companion":"Si","invitedBy":""},{"id":30,"name":"Aylen Álvarez Álvarez","companion":"HL","invitedBy":""},{"id":31,"name":"Brianna Ayala Zamora.","companion":"HL","invitedBy":""},{"id":32,"name":"Carlos Alberto Soca Bello","companion":"Si","invitedBy":""},{"id":33,"name":"Carlos Arencibia Abreus","companion":"HL","invitedBy":""},{"id":34,"name":"Carlos David Vall-LLoseras Reyes","companion":"Si","invitedBy":""},{"id":35,"name":"Carolina Villazuso navarro","companion":"HL","invitedBy":""},{"id":36,"name":"Christian Peña González","companion":"Si","invitedBy":""},{"id":37,"name":"Claudia Valle Pérez","companion":"Si","invitedBy":""},{"id":38,"name":"Cristian Alvarez Michelena","companion":"Si","invitedBy":""},{"id":39,"name":"Dagoberto Rodríguez Vega","companion":"Si","invitedBy":""},{"id":40,"name":"Dalila Vázquez Gross","companion":"Si","invitedBy":""},{"id":41,"name":"Damian Romero Alvarez","companion":"Si","invitedBy":""},{"id":42,"name":"Daniel Abreu Hernández","companion":"HL","invitedBy":""},{"id":43,"name":"Daniel Garófalo Hernández","companion":"Si","invitedBy":""},{"id":44,"name":"Danny Bárbara Benson García","companion":"Si","invitedBy":""},{"id":45,"name":"Darell Perdomo González","companion":"No","invitedBy":""},{"id":46,"name":"David Alfonso Hernández","companion":"Si","invitedBy":""},{"id":47,"name":"David López Rodríguez","companion":"Si","invitedBy":""},{"id":48,"name":"Dayana Domecq Babie","companion":"Si","invitedBy":""},{"id":49,"name":"Dayana Vázquez Rodríguez","companion":"Si","invitedBy":""},{"id":50,"name":"Dayna Regla Pérez Rodríguez","companion":"HL","invitedBy":""},{"id":51,"name":"Deborah Delahanty","companion":"Si","invitedBy":""},{"id":52,"name":"Dianly Santiler Álvarez","companion":"Si","invitedBy":""},{"id":53,"name":"Diliara Díaz Lorenzo","companion":"No","invitedBy":""},{"id":54,"name":"Disnayle Jorge Chacón","companion":"Si","invitedBy":""},{"id":55,"name":"Edaviel Jesús Peña","companion":"Si","invitedBy":""},{"id":56,"name":"Eduardo Delafeu García","companion":"HL","invitedBy":""},{"id":57,"name":"Eduardo Díaz Alonso","companion":"HL","invitedBy":""},{"id":58,"name":"Eduardo Marcelo Mazzola","companion":"Si","invitedBy":""},{"id":59,"name":"Enier González Ibarra","companion":"Si","invitedBy":""},{"id":60,"name":"Ernesto Nolasco Serna","companion":"Si","invitedBy":""},{"id":61,"name":"Fernando González Pérez","companion":"Si","invitedBy":""},{"id":62,"name":"Frank Abel Cancio Bello","companion":"No","invitedBy":""},{"id":63,"name":"Frank Alejandro Portela Llano","companion":"Si","invitedBy":""},{"id":64,"name":"Gabriela Milián Teijeiro","companion":"Si","invitedBy":""},{"id":65,"name":"Giovany Cruz Castillo","companion":"Si","invitedBy":""},{"id":66,"name":"Giulio Ricci Armesto","companion":"No","invitedBy":""},{"id":67,"name":"Gretel Daniel Figueredo","companion":"Si","invitedBy":""},{"id":68,"name":"Grisel García González","companion":"Si","invitedBy":""},{"id":69,"name":"Héctor Navarro Guerra","companion":"HL","invitedBy":""},{"id":70,"name":"Heldys Antonio Mederos Fiallo","companion":"HL","invitedBy":""},{"id":71,"name":"Herbert Luis Navarro Valdés","companion":"Si","invitedBy":""},{"id":72,"name":"Heylin Columbié Molina","companion":"Si","invitedBy":""},{"id":73,"name":"Hilda Genys Carcases Cantillo","companion":"Si","invitedBy":""},{"id":74,"name":"Igniris Valdivia Baez","companion":"Si","invitedBy":""},{"id":75,"name":"Isaac Alef García Batista","companion":"No","invitedBy":""},{"id":76,"name":"Ivan Fernández Vázquez","companion":"Si","invitedBy":""},{"id":77,"name":"Jennifer Milay Rojas Morejón","companion":"Si","invitedBy":""},{"id":78,"name":"Jorge Eduardo Bolaños Queral","companion":"Si","invitedBy":""},{"id":79,"name":"Jorge Luis Bolaños Ruqué","companion":"No","invitedBy":""},{"id":80,"name":"Jorge Luis Piña González","companion":"Si","invitedBy":""},{"id":81,"name":"José Alexander Cárdenas Hernández","companion":"Si","invitedBy":""},{"id":82,"name":"José Antonio Castaño Guevara","companion":"Si","invitedBy":""},{"id":83,"name":"José Carlos Vilaseca Illnait","companion":"No","invitedBy":""},{"id":84,"name":"José Ernesto Morales Lazo","companion":"Si","invitedBy":""},{"id":85,"name":"Josuan Reinoso Rodriguez","companion":"Si","invitedBy":""},{"id":86,"name":"Karen Benítez","companion":"HL","invitedBy":""},{"id":87,"name":"Karla González Rubio","companion":"HL","invitedBy":""},{"id":88,"name":"Laura González Agüero","companion":"Si","invitedBy":""},{"id":89,"name":"Laura María Cabrera","companion":"Si","invitedBy":""},{"id":90,"name":"Leandro Enrique Santiago Sanchez","companion":"Si","invitedBy":""},{"id":91,"name":"Leonardo Enrique Suárez Prieto","companion":"No","invitedBy":""},{"id":92,"name":"Lilia Rosa García Perellada","companion":"Si","invitedBy":""},{"id":93,"name":"Livan Francisco Suazo Brito","companion":"Si","invitedBy":""},{"id":94,"name":"Liz Yanet Crespo Carrera","companion":"Si","invitedBy":""},{"id":95,"name":"Lucero de la Caridad Sarduy Zayas","companion":"HL","invitedBy":""},{"id":96,"name":"Luis Manuel Amarán López","companion":"Si","invitedBy":""},{"id":97,"name":"Maikel Díaz Parqueador","companion":"Si","invitedBy":""},{"id":98,"name":"Marelvis Reyes Mitjans","companion":"No","invitedBy":""},{"id":99,"name":"Mariana Garcias Rodríguez","companion":"Si","invitedBy":""},{"id":100,"name":"Michel Andreu Ramírez","companion":"Si","invitedBy":""},{"id":101,"name":"Nancy Ortiz Paz","companion":"Si","invitedBy":""},{"id":102,"name":"Neyvis González Trejo","companion":"No","invitedBy":""},{"id":103,"name":"Noel Castro Suárez","companion":"HL","invitedBy":""},{"id":104,"name":"Omar Hernández Rodríguez","companion":"Si","invitedBy":""},{"id":105,"name":"Osvaldo Roberto Moreno Prieto","companion":"No","invitedBy":""},{"id":106,"name":"Pedro Luis Gil Mora","companion":"Si","invitedBy":""},{"id":107,"name":"Reynaldo Luis Suaréz Prieto","companion":"Si","invitedBy":""},{"id":108,"name":"Rodain Terrer Molina","companion":"Si","invitedBy":""},{"id":109,"name":"Rogelio Zamora Recio.","companion":"HL","invitedBy":""},{"id":110,"name":"Roger Carrasco Bernal","companion":"Si","invitedBy":""},{"id":111,"name":"Roxana Pérez Catoni","companion":"Si","invitedBy":""},{"id":112,"name":"Rubisney Peña Reyes","companion":"HL","invitedBy":""},{"id":113,"name":"Sady González Merino","companion":"HL","invitedBy":""},{"id":114,"name":"Salma Fonseca Curbelo","companion":"Si","invitedBy":""},{"id":115,"name":"Sandra Alina Cruz Valle","companion":"HL","invitedBy":""},{"id":116,"name":"Solangel Battet Caballero","companion":"Si","invitedBy":""},{"id":117,"name":"Tania Esther García Rodriguez","companion":"Si","invitedBy":"Alejandro"},{"id":118,"name":"Tania Hidalgo Costa","companion":"Si","invitedBy":""},{"id":119,"name":"Usebio Yanes","companion":"HL","invitedBy":""},{"id":120,"name":"Yaili Ledea Velázquez","companion":"Si","invitedBy":""},{"id":121,"name":"Yaimara Hidalgo Fuentes","companion":"No","invitedBy":""},{"id":122,"name":"Yamile Cachimaille Benavides","companion":"HL","invitedBy":""},{"id":123,"name":"Yaneisi Arrechea Céspedes","companion":"Si","invitedBy":""},{"id":124,"name":"Yanet Carrera Mesa","companion":"Si","invitedBy":""},{"id":125,"name":"Yaniel Lázaro Aragón Barreda","companion":"Si","invitedBy":""},{"id":126,"name":"Yannelys Virginia Jerez Naranjo","companion":"Si","invitedBy":""},{"id":127,"name":"Yasel Anaya Armas","companion":"Si","invitedBy":""},{"id":128,"name":"Yoan Carlos Machado","companion":"Si","invitedBy":""},{"id":129,"name":"Yoanna Herrera Mena","companion":"HL","invitedBy":""},{"id":130,"name":"Yoel Carrera Mesa","companion":"HL","invitedBy":""},{"id":131,"name":"Yuneisy Esman Bustamante","companion":"Si","invitedBy":""},{"id":132,"name":"Yusimi de la Cuesta","companion":"HL","invitedBy":""},{"id":133,"name":"Yusimil González Muñoz","companion":"Si","invitedBy":""}];
+    const STORAGE_KEY = 'fiesta_fin_ano_2026_state_v1';
+
+    let state = {
+      records: {},   // { [id]: { arrived: bool, arrivedAt: string, ticket: bool, gift: bool, note: string } }
+      extras: []     // extra guests added at reception
+    };
+
+    let currentFilter = 'all';
+    let currentCompanion = 'all';
+    let searchQuery = '';
+    let editingNoteId = null;
+    let editingNoteTarget = 'worker'; // 'worker' | 'comp'
+    const expandedCompIds = new Set();
+
+    function normalizeText(str) {
+      return (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.records = parsed.records || {};
+            state.extras = Array.isArray(parsed.extras) ? parsed.extras : [];
+          }
+        }
+      } catch (e) {
+        console.error('Error reading localStorage', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('saveIndicator').textContent = `Guardado (${hh}:${mm})`;
+      } catch (e) {
+        showToast('No se pudo guardar en localStorage');
+      }
+    }
+
+    function getAllGuests() {
+      const combined = [...BASE_GUESTS, ...state.extras];
+      return combined.sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+    }
+
+    function getRecord(id) {
+      const r = state.records[id] || {};
+      const c = r.comp || {};
+      return {
+        arrived: !!r.arrived,
+        arrivedAt: r.arrivedAt || '',
+        ticket: !!r.ticket,
+        gift: !!r.gift,
+        note: r.note || '',
+        saved: !!r.saved,
+        comp: {
+          arrived: !!c.arrived,
+          arrivedAt: c.arrivedAt || '',
+          ticket: !!c.ticket,
+          note: c.note || '',
+          saved: !!c.saved
+        }
+      };
+    }
+
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return '?';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function isExtraGuest(g) {
+      return String(g.id).startsWith('extra_');
+    }
+
+    function updateStats(guests) {
+      const total = guests.length;
+      let arrived = 0, ticket = 0, gift = 0, giftEligible = 0, complete = 0;
+      let compArrived = 0, compTicket = 0;
+
+      guests.forEach(g => {
+        const r = getRecord(g.id);
+        const extra = isExtraGuest(g);
+        if (r.arrived) arrived++;
+        if (r.ticket) ticket++;
+        if (!extra) {
+          giftEligible++;
+          if (r.gift) gift++;
+        }
+        if (r.arrived && r.ticket && (extra || r.gift)) complete++;
+        if (g.companion === 'Si') {
+          if (r.comp.arrived) compArrived++;
+          if (r.comp.ticket) compTicket++;
+        }
+      });
+
+      const pct = (n, denom = total) => denom ? Math.round((n / denom) * 100) + '%' : '0%';
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statArrived').textContent = arrived;
+      document.getElementById('statArrivedOf').textContent = `/ ${total}` + (compArrived ? ` (+${compArrived} acomp.)` : '');
+      document.getElementById('pctArrived').textContent = `Restan ${total - arrived}`;
+      document.getElementById('barArrived').style.width = pct(arrived);
+
+      document.getElementById('statTicket').textContent = ticket;
+      document.getElementById('statTicketOf').textContent = `/ ${total}` + (compTicket ? ` (+${compTicket} acomp.)` : '');
+      document.getElementById('pctTicket').textContent = `Restan ${total - ticket}`;
+      document.getElementById('barTicket').style.width = pct(ticket);
+
+      document.getElementById('statGift').textContent = gift;
+      document.getElementById('statGiftOf').textContent = `/ ${giftEligible}`;
+      document.getElementById('pctGift').textContent = `Restan ${giftEligible - gift}`;
+      document.getElementById('barGift').style.width = pct(gift, giftEligible);
+
+      document.getElementById('cntAll').textContent = total;
+      document.getElementById('cntPending').textContent = total - arrived;
+      document.getElementById('cntArrived').textContent = arrived;
+      document.getElementById('cntNoTicket').textContent = total - ticket;
+      document.getElementById('cntNoGift').textContent = giftEligible - gift;
+      document.getElementById('cntComplete').textContent = complete;
+
+      // Estadística de inventario por tickets entregados (trabajadores + acompañantes)
+      const totalTickets = ticket + compTicket;
+      const updateInv = (used, stock, statId, remId, barId) => {
+        const rem = stock - used;
+        const pctUsed = Math.min(100, Math.round((used / stock) * 100));
+        document.getElementById(statId).textContent = used;
+        const remEl = document.getElementById(remId);
+        remEl.textContent = rem >= 0 ? `Restan ${rem}` : `Excedido por ${Math.abs(rem)}`;
+        remEl.classList.remove('warn', 'over');
+        if (rem < 0) remEl.classList.add('over');
+        else if (rem <= Math.round(stock * 0.1)) remEl.classList.add('warn');
+        document.getElementById(barId).style.width = pctUsed + '%';
+      };
+
+      updateInv(totalTickets * 1, 300, 'statCenas', 'remCenas', 'barCenas');
+      updateInv(totalTickets * 2, 600, 'statCervezas', 'remCervezas', 'barCervezas');
+      updateInv(totalTickets * 1, 312, 'statRefrescos', 'remRefrescos', 'barRefrescos');
+    }
+
+    function render() {
+      const allGuests = getAllGuests();
+      updateStats(allGuests);
+
+      // Calcular numeración consecutiva dinámica sobre la lista completa
+      const numberMap = new Map();
+      let seq = 1;
+      allGuests.forEach(g => {
+        const r = getRecord(g.id);
+        const workerNum = seq++;
+        let compNum = null;
+        if (g.companion === 'Si' && r.comp.saved) {
+          compNum = seq++;
+        }
+        numberMap.set(String(g.id), { workerNum, compNum });
+      });
+
+      const q = normalizeText(searchQuery);
+      const filtered = allGuests.filter(g => {
+        const r = getRecord(g.id);
+        const extra = isExtraGuest(g);
+        if (currentCompanion !== 'all' && g.companion !== currentCompanion) return false;
+        if (currentFilter === 'pending' && r.arrived) return false;
+        if (currentFilter === 'arrived' && !r.arrived) return false;
+        if (currentFilter === 'no_ticket' && r.ticket) return false;
+        if (currentFilter === 'no_gift' && (extra || r.gift)) return false;
+        if (currentFilter === 'complete' && !(r.arrived && r.ticket && (extra || r.gift))) return false;
+
+        if (q) {
+          const nums = numberMap.get(String(g.id)) || { workerNum: '', compNum: null };
+          const isNumericQuery = /^\d+$/.test(q);
+          if (isNumericQuery) {
+            if (String(nums.workerNum) !== q && String(nums.compNum) !== q) return false;
+          } else {
+            const hay = normalizeText(
+              g.name + ' ' +
+              (g.invitedBy || '') + ' ' +
+              (r.note || '') + ' ' +
+              (r.comp.note || '')
+            );
+            if (!hay.includes(q)) return false;
+          }
+        }
+        return true;
+      });
+
+      document.getElementById('resultsCount').textContent =
+        `Mostrando ${filtered.length} de ${allGuests.length} invitados`;
+
+      const listEl = document.getElementById('guestList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <strong>No se encontraron invitados</strong>
+            <p style="margin:6px 0 0;">Prueba limpiando el buscador o cambiando el filtro activo.</p>
+          </div>`;
+        return;
+      }
+
+      const checkIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const editIcon = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+      const ticketIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>`;
+      const giftIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
+      const noteIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+      const trashIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+      listEl.innerHTML = filtered.map(g => {
+        const r = getRecord(g.id);
+        const extra = isExtraGuest(g);
+        const allDone = r.arrived && r.ticket && (extra || r.gift);
+        const hasComp = g.companion === 'Si';
+        const isExpanded = hasComp && (r.comp.saved || expandedCompIds.has(String(g.id)));
+        const compClass = hasComp ? 'badge-si clickable' : (g.companion === 'HL' ? 'badge-hl' : 'badge-no');
+        const compLabel = hasComp
+          ? `Acompañante: Sí ${r.comp.saved ? '✓ Fijado' : (isExpanded ? '▴' : '▾')}`
+          : (g.companion === 'HL' ? 'Hiperlogística' : 'Sin acompañante');
+
+        const compName = g.invitedBy ? g.invitedBy : `Acompañante de ${g.name}`;
+        const compDone = r.comp.arrived && r.comp.ticket;
+        const workerDisabled = r.saved ? 'disabled' : '';
+        const compDisabled = r.comp.saved ? 'disabled' : '';
+
+        const nums = numberMap.get(String(g.id)) || { workerNum: '', compNum: null };
+
+        const companionHtml = isExpanded ? `
+          <div class="companion-row ${compDone ? 'comp-done' : ''}">
+            <div class="guest-info">
+              <div class="avatar">${nums.compNum !== null ? nums.compNum : '+'}</div>
+              <div class="guest-details">
+                <div class="guest-name">${escapeHtml(compName)}</div>
+                <div class="guest-badges">
+                  <span class="badge badge-si">Acompañante de ${escapeHtml(g.name)}</span>
+                  ${r.comp.arrived && r.comp.arrivedAt ? `<span class="badge badge-time">Llegó ${escapeHtml(r.comp.arrivedAt)}</span>` : ''}
+                  ${r.comp.note ? `<span class="badge badge-note" title="${escapeHtml(r.comp.note)}">${escapeHtml(r.comp.note)}</span>` : ''}
+                  ${r.comp.saved ? `<span class="badge badge-saved">✓ Fijado</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="guest-actions">
+              <button type="button" class="toggle-btn arrived ${r.comp.arrived ? 'checked' : ''}" data-action="comp-arrived" data-id="${g.id}" ${compDisabled}>
+                ${checkIcon} ${r.comp.arrived ? 'Llegó' : 'Llegada'}
+              </button>
+              <button type="button" class="toggle-btn ticket ${r.comp.ticket ? 'checked' : ''}" data-action="comp-ticket" data-id="${g.id}" ${compDisabled}>
+                ${ticketIcon} Ticket Cena
+              </button>
+              ${!compDone && !r.comp.saved ? `<button type="button" class="icon-btn all-check-btn" data-action="comp-all" data-id="${g.id}" title="Marcar todo">${checkIcon} Todo</button>` : ''}
+              <button type="button" class="icon-btn" data-action="comp-note" data-id="${g.id}" title="Agregar nota al acompañante" ${compDisabled}>${noteIcon}</button>
+              <button type="button" class="save-btn ${r.comp.saved ? 'edit-mode' : ''}" data-action="${r.comp.saved ? 'comp-edit' : 'comp-save'}" data-id="${g.id}">
+                ${r.comp.saved ? `${editIcon} Modo Edición` : 'Salvar'}
+              </button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="guest-card ${allDone ? 'all-done' : ''}" data-id="${g.id}">
+            <div class="guest-row">
+              <div class="guest-info ${hasComp ? 'has-companion' : ''}" ${hasComp ? `data-toggle-comp="${g.id}"` : ''}>
+                <div class="avatar">${nums.workerNum}</div>
+                <div class="guest-details">
+                  <div class="guest-name">${escapeHtml(g.name)}</div>
+                  <div class="guest-badges">
+                    <span class="badge ${compClass}">${compLabel}</span>
+                    ${g.invitedBy ? `<span class="badge badge-invited">Invitado: ${escapeHtml(g.invitedBy)}</span>` : ''}
+                    ${r.arrived && r.arrivedAt ? `<span class="badge badge-time">Llegó ${escapeHtml(r.arrivedAt)}</span>` : ''}
+                    ${r.note ? `<span class="badge badge-note" title="${escapeHtml(r.note)}">${escapeHtml(r.note)}</span>` : ''}
+                    ${r.saved ? `<span class="badge badge-saved">✓ Fijado</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <button type="button" class="toggle-btn arrived ${r.arrived ? 'checked' : ''}" data-action="arrived" data-id="${g.id}" ${workerDisabled}>
+                  ${checkIcon} ${r.arrived ? 'Llegó' : 'Llegada'}
+                </button>
+                <button type="button" class="toggle-btn ticket ${r.ticket ? 'checked' : ''}" data-action="ticket" data-id="${g.id}" ${workerDisabled}>
+                  ${ticketIcon} Ticket Cena
+                </button>
+                ${!extra ? `<button type="button" class="toggle-btn gift ${r.gift ? 'checked' : ''}" data-action="gift" data-id="${g.id}" ${workerDisabled}>
+                  ${giftIcon} Regalo
+                </button>` : ''}
+                ${!allDone && !r.saved ? `<button type="button" class="icon-btn all-check-btn" data-action="all" data-id="${g.id}" title="Marcar todo">${checkIcon} Todo</button>` : ''}
+                <button type="button" class="icon-btn" data-action="note" data-id="${g.id}" title="Agregar nota" ${workerDisabled}>${noteIcon}</button>
+                ${extra ? `<button type="button" class="icon-btn delete-btn" data-action="delete-extra" data-id="${g.id}" title="Eliminar invitado">${trashIcon}</button>` : ''}
+                <button type="button" class="save-btn ${r.saved ? 'edit-mode' : ''}" data-action="${r.saved ? 'edit' : 'save'}" data-id="${g.id}">
+                  ${r.saved ? `${editIcon} Modo Edición` : 'Salvar'}
+                </button>
+              </div>
+            </div>
+            ${companionHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function nowTime() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function toggleField(id, field) {
+      const rec = getRecord(id);
+      if (field === 'edit') {
+        if (!confirm('¿Confirmas que deseas habilitar el Modo Edición para este trabajador?')) return;
+        rec.saved = false;
+        showToast('Edición habilitada');
+      } else if (field === 'save') {
+        rec.saved = true;
+        showToast('Trabajador salvado y fijado');
+      } else {
+        if (rec.saved) return;
+        if (field === 'all') {
+          rec.arrived = true;
+          if (!rec.arrivedAt) rec.arrivedAt = nowTime();
+          rec.ticket = true;
+          if (!String(id).startsWith('extra_')) {
+            rec.gift = true;
+          }
+        } else {
+          rec[field] = !rec[field];
+          if (field === 'arrived') {
+            rec.arrivedAt = rec.arrived ? nowTime() : '';
+          }
+        }
+      }
+      state.records[id] = rec;
+      saveState();
+      render();
+    }
+
+    function toggleCompanionField(id, field) {
+      const rec = getRecord(id);
+      if (field === 'comp-edit') {
+        if (!confirm('¿Confirmas que deseas habilitar el Modo Edición para este acompañante?')) return;
+        rec.comp.saved = false;
+        expandedCompIds.add(String(id));
+        showToast('Edición de acompañante habilitada');
+      } else if (field === 'comp-save') {
+        rec.comp.saved = true;
+        expandedCompIds.add(String(id));
+        showToast('Acompañante salvado y fijado');
+      } else {
+        if (rec.comp.saved) return;
+        if (field === 'comp-all') {
+          rec.comp.arrived = true;
+          if (!rec.comp.arrivedAt) rec.comp.arrivedAt = nowTime();
+          rec.comp.ticket = true;
+        } else if (field === 'comp-arrived') {
+          rec.comp.arrived = !rec.comp.arrived;
+          rec.comp.arrivedAt = rec.comp.arrived ? nowTime() : '';
+        } else if (field === 'comp-ticket') {
+          rec.comp.ticket = !rec.comp.ticket;
+        }
+      }
+      state.records[id] = rec;
+      saveState();
+      render();
+    }
+
+    // Event delegation for guest list
+    document.getElementById('guestList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (btn) {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+
+        if (action === 'delete-extra') {
+          const guest = state.extras.find(x => String(x.id) === String(id));
+          if (!guest) return;
+          if (!confirm(`¿Seguro que deseas eliminar a "${guest.name}" de la lista?`)) return;
+          state.extras = state.extras.filter(x => String(x.id) !== String(id));
+          delete state.records[id];
+          expandedCompIds.delete(String(id));
+          saveState();
+          render();
+          showToast('Invitado eliminado');
+          return;
+        }
+
+        if (action === 'note' || action === 'comp-note') {
+          const rec = getRecord(id);
+          if ((action === 'note' && rec.saved) || (action === 'comp-note' && rec.comp.saved)) return;
+          const guest = getAllGuests().find(x => String(x.id) === String(id));
+          editingNoteId = id;
+          editingNoteTarget = action === 'comp-note' ? 'comp' : 'worker';
+          document.getElementById('noteGuestName').textContent =
+            editingNoteTarget === 'comp'
+              ? `Acompañante de ${guest ? guest.name : ''}`
+              : (guest ? guest.name : '');
+          document.getElementById('noteInput').value =
+            editingNoteTarget === 'comp' ? (rec.comp.note || '') : (rec.note || '');
+          document.getElementById('modalNote').classList.add('open');
+          document.getElementById('noteInput').focus();
+          return;
+        }
+
+        if (action.startsWith('comp-')) {
+          toggleCompanionField(id, action);
+        } else {
+          toggleField(id, action);
+        }
+        return;
+      }
+
+      const compToggle = e.target.closest('[data-toggle-comp]');
+      if (compToggle) {
+        const id = String(compToggle.dataset.toggleComp);
+        const rec = getRecord(id);
+        if (rec.comp.saved) return; // Permanece visible cuando está fijado
+        if (expandedCompIds.has(id)) {
+          expandedCompIds.delete(id);
+        } else {
+          expandedCompIds.add(id);
+        }
+        render();
+      }
+    });
+
+    // Search
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearch.classList.toggle('visible', searchQuery.length > 0);
+      render();
+    });
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearch.classList.remove('visible');
+      searchInput.focus();
+      render();
+    });
+
+    // Companion filter
+    document.getElementById('companionFilter').addEventListener('change', (e) => {
+      currentCompanion = e.target.value;
+      render();
+    });
+
+    // Filter pills
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentFilter = pill.dataset.filter;
+      render();
+    });
+
+    // Modals close
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.remove('open');
+      });
+    });
+
+    // Save Note
+    document.getElementById('saveNote').addEventListener('click', () => {
+      if (editingNoteId === null) return;
+      const rec = getRecord(editingNoteId);
+      const val = document.getElementById('noteInput').value.trim();
+      if (editingNoteTarget === 'comp') {
+        rec.comp.note = val;
+        rec.comp.saved = false;
+      } else {
+        rec.note = val;
+        rec.saved = false;
+      }
+      state.records[editingNoteId] = rec;
+      saveState();
+      render();
+      document.getElementById('modalNote').classList.remove('open');
+      showToast('Nota guardada');
+    });
+
+    // Add Guest
+    document.getElementById('btnAddGuest').addEventListener('click', () => {
+      document.getElementById('newGuestName').value = '';
+      document.getElementById('newGuestCompanion').value = 'No';
+      document.getElementById('newGuestInvitedBy').value = '';
+      document.getElementById('modalAdd').classList.add('open');
+      document.getElementById('newGuestName').focus();
+    });
+
+    document.getElementById('saveNewGuest').addEventListener('click', () => {
+      const name = document.getElementById('newGuestName').value.trim();
+      if (!name) {
+        showToast('Escribe el nombre del invitado');
+        return;
+      }
+      const companion = document.getElementById('newGuestCompanion').value;
+      const invitedBy = document.getElementById('newGuestInvitedBy').value.trim();
+      const id = 'extra_' + Date.now();
+      state.extras.push({ id, name, companion, invitedBy });
+      saveState();
+      render();
+      document.getElementById('modalAdd').classList.remove('open');
+      showToast('Invitado agregado');
+    });
+
+    async function exportTextFile(filename, content, mimeType) {
+      try {
+        const cap = window.Capacitor;
+        if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+          const { Filesystem, Share } = cap.Plugins;
+          const res = await Filesystem.writeFile({
+            path: filename,
+            data: content,
+            directory: 'CACHE',
+            encoding: 'utf8'
+          });
+          await Share.share({
+            title: filename,
+            url: res.uri
+          });
+          return true;
+        }
+      } catch (e) {
+        console.warn('Capacitor export fallback to browser download', e);
+      }
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      return true;
+    }
+
+    // Export CSV
+    document.getElementById('btnExportCsv').addEventListener('click', async () => {
+      const guests = getAllGuests();
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [
+        ['Nombre', 'Acompañante / Hiperlogística', 'Invitados', 'Llegó', 'Hora Llegada', 'Ticket de Cena', 'Regalo', 'Notas', 'Trabajador Salvado', 'Acompañante Llegó', 'Hora Llegada Acomp.', 'Acompañante Ticket', 'Nota Acompañante', 'Acompañante Salvado'].map(csvEscape).join(',')
+      ];
+      guests.forEach(g => {
+        const r = getRecord(g.id);
+        const compCsv = g.companion === 'HL' ? 'Hiperlogística' : g.companion;
+        const hasComp = g.companion === 'Si';
+        rows.push([
+          g.name,
+          compCsv,
+          g.invitedBy || '',
+          r.arrived ? 'Sí' : 'No',
+          r.arrivedAt || '',
+          r.ticket ? 'Sí' : 'No',
+          isExtraGuest(g) ? 'No aplica' : (r.gift ? 'Sí' : 'No'),
+          r.note || '',
+          r.saved ? 'Sí' : 'No',
+          hasComp ? (r.comp.arrived ? 'Sí' : 'No') : '',
+          hasComp ? (r.comp.arrivedAt || '') : '',
+          hasComp ? (r.comp.ticket ? 'Sí' : 'No') : '',
+          hasComp ? (r.comp.note || '') : '',
+          hasComp ? (r.comp.saved ? 'Sí' : 'No') : ''
+        ].map(csvEscape).join(','));
+      });
+      await exportTextFile('registro-fiesta-fin-de-ano.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8;');
+      showToast('CSV exportado');
+    });
+
+    // Backup Modal
+    document.getElementById('btnBackup').addEventListener('click', () => {
+      document.getElementById('modalBackup').classList.add('open');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', async () => {
+      await exportTextFile('respaldo-fiesta-fin-de-ano.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('Respaldo JSON descargado');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object' && parsed.records) {
+            state.records = parsed.records || {};
+            state.extras = Array.isArray(parsed.extras) ? parsed.extras : [];
+            saveState();
+            render();
+            document.getElementById('modalBackup').classList.remove('open');
+            showToast('Respaldo restaurado');
+          } else {
+            showToast('Archivo de respaldo inválido');
+          }
+        } catch {
+          showToast('Error al leer el archivo');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (confirm('¿Seguro que deseas borrar TODAS las marcas de llegada, tickets y regalos?')) {
+        state = { records: {}, extras: [] };
+        saveState();
+        render();
+        document.getElementById('modalBackup').classList.remove('open');
+        showToast('Lista reiniciada');
+      }
+    });
+
+    // Programa de Actividades (Programa_Actividad_Fin_de_Ano_2026.pdf)
+    const PROGRAMA_EVENTOS = [
+      { id: 'ev_1800', hour: 18, minute: 0, label: '6:00 p. m.', title: 'Recepción de los trabajadores', desc: 'Aglaya · Yaimara · Iván. Llegada de los invitados y entrega de javita y tickets.' },
+      { id: 'ev_1900', hour: 19, minute: 0, label: '7:00 p. m.', title: 'Picadera y cena', desc: 'Equipo de servicio. Repartición de una picadera por cada dos personas y distribución de la cena.' },
+      { id: 'ev_1920', hour: 19, minute: 20, label: '7:20 p. m.', title: 'Proyección de audiovisuales', desc: 'Videos de fin de año y del proyecto +Feliz, diez minutos antes del mini concierto.' },
+      { id: 'ev_1930', hour: 19, minute: 30, label: '7:30 – 8:30 p. m.', title: 'Mini concierto de Tony Ávila', desc: 'Presentación musical en vivo · Duración estimada: 1 hora.' },
+      { id: 'ev_2030', hour: 20, minute: 30, label: '8:30 – 8:50 p. m.', title: 'Rifa +Feliz', desc: 'Responsable: Heylin. Duración estimada de 15 a 20 minutos.' },
+      { id: 'ev_2050', hour: 20, minute: 50, label: '8:50 – 11:00 p. m.', title: 'Música grabada y animación', desc: 'DJ · Animador. Música grabada y animación hasta el cierre.' },
+      { id: 'ev_2300', hour: 23, minute: 0, label: '11:00 p. m.', title: 'Cierre de la actividad', desc: 'Fin del evento. Finalización de la celebración.' }
+    ];
+
+    const ALERTS_STORAGE_KEY = 'fiesta_fin_ano_2026_dismissed_alerts_v1';
+    let currentAlertEventId = null;
+
+    function getDismissedAlerts() {
+      try {
+        const raw = localStorage.getItem(ALERTS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function dismissAlert(eventId) {
+      const list = getDismissedAlerts();
+      if (!list.includes(eventId)) {
+        list.push(eventId);
+        try { localStorage.setItem(ALERTS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+      }
+      currentAlertEventId = null;
+      document.getElementById('eventAlert').classList.remove('visible');
+      checkScheduleAlerts();
+    }
+
+    function checkScheduleAlerts() {
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const dismissed = getDismissedAlerts();
+
+      // Buscar el primer evento en ventana [inicio - 5 min, inicio + 5 min] no aceptado aún
+      const active = PROGRAMA_EVENTOS.find(ev => {
+        if (dismissed.includes(ev.id)) return false;
+        const evMins = ev.hour * 60 + ev.minute;
+        const diff = evMins - nowMins;
+        return diff <= 5 && diff >= -5;
+      });
+
+      const alertEl = document.getElementById('eventAlert');
+      if (!active) {
+        if (!currentAlertEventId) alertEl.classList.remove('visible');
+        return;
+      }
+
+      const evMins = active.hour * 60 + active.minute;
+      const diff = evMins - nowMins;
+      let badgeText = '¡Comienza ahora!';
+      if (diff > 1) badgeText = `En ${diff} minutos`;
+      else if (diff === 1) badgeText = 'En 1 minuto';
+      else if (diff < 0) badgeText = `Inició hace ${Math.abs(diff)} min`;
+
+      currentAlertEventId = active.id;
+      document.getElementById('alertBadge').textContent = badgeText;
+      document.getElementById('alertTime').textContent = active.label;
+      document.getElementById('alertTitle').textContent = active.title;
+      document.getElementById('alertDesc').textContent = active.desc;
+      alertEl.classList.add('visible');
+    }
+
+    document.getElementById('btnDismissAlert').addEventListener('click', () => {
+      if (currentAlertEventId) dismissAlert(currentAlertEventId);
+    });
+
+    document.getElementById('btnSchedule').addEventListener('click', () => {
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const listEl = document.getElementById('scheduleList');
+      listEl.innerHTML = PROGRAMA_EVENTOS.map(ev => {
+        const evMins = ev.hour * 60 + ev.minute;
+        const diff = evMins - nowMins;
+        const isUpcoming = diff <= 15 && diff >= -15;
+        return `
+          <div class="schedule-item ${isUpcoming ? 'upcoming' : ''}">
+            <div class="schedule-item-head">
+              <span>${escapeHtml(ev.title)}</span>
+              <span class="schedule-item-time">${escapeHtml(ev.label)}</span>
+            </div>
+            <p class="schedule-item-desc">${escapeHtml(ev.desc)}</p>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('modalSchedule').classList.add('open');
+    });
+
+    // Init
+    loadState();
+    render();
+    checkScheduleAlerts();
+    setInterval(checkScheduleAlerts, 10000);
+  </script>
+</body>
+</html>
